@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatGPT AI 问答 Demo</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <main id="authView" class="auth-shell hidden">
+      <section class="auth-panel">
+        <div class="brand">
+          <span class="brand-mark">DS</span>
+          <div>
+            <h1>ChatGPT 问答 Demo</h1>
+            <p>登录后开始多轮对话，历史会话和用户画像会自动保存。</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button id="loginTab" class="tab active" type="button">登录</button>
+          <button id="registerTab" class="tab" type="button">注册</button>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <label>
+            邮箱
+            <input id="emailInput" type="email" autocomplete="email" placeholder="name@example.com" required />
+          </label>
+          <label>
+            密码
+            <input id="passwordInput" type="password" autocomplete="current-password" placeholder="至少 6 位" required />
+          </label>
+          <button id="authSubmit" class="primary-button" type="submit">登录</button>
+          <p id="authError" class="error-text"></p>
+        </form>
+      </section>
+    </main>
+
+    <main id="chatView" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="user-block">
+            <span class="avatar">U</span>
+            <div>
+              <strong id="userEmail">未登录</strong>
+              <span>个人工作台</span>
+            </div>
+          </div>
+          <button id="logoutButton" class="icon-button" type="button" title="退出登录">↪</button>
+        </div>
+
+        <button id="newConversationButton" class="new-chat-button" type="button">＋ 新建会话</button>
+
+        <div class="sidebar-section-title">历史会话</div>
+        <nav id="conversationList" class="conversation-list" aria-label="历史会话"></nav>
+      </aside>
+
+      <section class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <span class="eyebrow">AI Assistant</span>
+            <h2 id="conversationTitle">新的对话</h2>
+          </div>
+          <button id="profileButton" class="secondary-button" type="button">查看画像</button>
+        </header>
+
+        <div id="messageList" class="message-list">
+          <div class="empty-state">
+            <h3>开始一次 ChatGPT 对话</h3>
+            <p>试试告诉系统你的职业、偏好或项目背景，再提一个问题。</p>
+          </div>
+        </div>
+
+        <form id="messageForm" class="composer">
+          <textarea id="messageInput" rows="1" placeholder="输入你的问题，Enter 发送，Shift + Enter 换行"></textarea>
+          <button id="sendButton" class="send-button" type="submit">发送</button>
+        </form>
+        <p id="chatError" class="error-text"></p>
+      </section>
+    </main>
+
+    <dialog id="profileDialog" class="profile-dialog">
+      <div class="dialog-header">
+        <h3>当前用户画像</h3>
+        <button id="closeProfileButton" class="icon-button" type="button" title="关闭">×</button>
+      </div>
+      <p id="profileSummary" class="profile-summary">暂无画像信息。</p>
+      <pre id="profileJson" class="profile-json">{}</pre>
+    </dialog>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
